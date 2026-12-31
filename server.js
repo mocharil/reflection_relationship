@@ -1,4 +1,4 @@
-// Menyalakan aplikasi di laptop dan menampilkan alamat yang dibuka dari kedua HP.
+// Menyalakan aplikasi di laptop atau server, dan menampilkan alamat yang dibuka dari kedua HP.
 
 import { existsSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
@@ -18,7 +18,7 @@ if (!/^\d{4}$/.test(KODE_RUANG)) {
 }
 periksaDaftarPertanyaan();
 
-const { server } = buatAplikasi({ folderData: FOLDER_DATA, kodeRuang: KODE_RUANG });
+const { server, tutup } = buatAplikasi({ folderData: FOLDER_DATA, kodeRuang: KODE_RUANG });
 
 server.on('error', (kesalahan) => {
   const sebab = kesalahan.code === 'EADDRINUSE' ? `Port ${PORT} sedang dipakai. Tutup aplikasi yang lama, atau isi PORT lain di .env.` : kesalahan.message;
@@ -32,6 +32,14 @@ server.listen(Number(PORT), ALAMAT, () => {
   for (const alamat of alamatHp) console.log(`  http://${alamat}:${PORT}`);
   console.log('Tekan Ctrl+C untuk mematikan.');
 });
+
+// Docker menghentikan aplikasi dengan SIGTERM; tanpa ini ia menunggu 10 detik lalu mematikan paksa.
+for (const sinyal of ['SIGINT', 'SIGTERM']) {
+  process.once(sinyal, () => {
+    tutup();
+    process.exit(0);
+  });
+}
 
 function alamatWifi() {
   return Object.values(networkInterfaces())

@@ -12,12 +12,10 @@ const sidik = (teks) => createHash('sha256').update(teks).digest();
 
 export function buatPintuMasuk({ basisData, kodeRuang, sekarang }) {
   // Dihitung bersama untuk semua perangkat, karena alamat HP mudah diganti sedangkan kode hanya 10.000 kemungkinan.
-  // shortcut: hitungan hilang saat server dinyalakan ulang, simpan di basis data bila server dibuka di luar rumah.
-  let waktuSalah = [];
-
+  // Disimpan di basis data supaya menyalakan ulang server tidak memberi kesempatan menebak lagi.
   function pastikanBolehMencoba() {
-    waktuSalah = waktuSalah.filter((waktu) => sekarang() - waktu < JENDELA_SALAH_MS);
-    if (waktuSalah.length >= MAKSIMAL_SALAH) {
+    basisData.hapusKodeSalahSebelum(sekarang() - JENDELA_SALAH_MS);
+    if (basisData.jumlahKodeSalah() >= MAKSIMAL_SALAH) {
       throw new Penolakan('terlalu-sering', 'Terlalu banyak kode yang salah. Tunggu 15 menit, lalu coba lagi.');
     }
   }
@@ -27,7 +25,7 @@ export function buatPintuMasuk({ basisData, kodeRuang, sekarang }) {
       if (!PERAN.includes(peran)) throw new Penolakan('tidak-sah', 'Pilih dulu: Suami atau Istri.');
       pastikanBolehMencoba();
       if (typeof kode !== 'string' || !timingSafeEqual(sidik(kode), sidik(kodeRuang))) {
-        waktuSalah.push(sekarang());
+        basisData.catatKodeSalah(sekarang());
         throw new Penolakan('belum-masuk', 'Kodenya belum cocok. Pakai 4 angka yang sama di kedua HP.');
       }
       const token = randomBytes(32).toString('base64url');

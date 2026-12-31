@@ -80,6 +80,23 @@ test('menebak kode berkali-kali dihentikan, lalu boleh lagi setelah 15 menit', a
   assert.equal((await masuk('istri')).status, 200);
 });
 
+test('menyalakan ulang server tidak menghapus hitungan kode salah', async () => {
+  for (let i = 0; i < 10; i++) await masuk('istri', '0000');
+  aplikasi.tutup();
+  await nyalakan();
+  assert.equal((await masuk('istri')).status, 429);
+});
+
+test('cookie hanya dikirim lewat HTTPS bila aplikasi dibuka lewat proxy HTTPS', async () => {
+  const balasan = await fetch(`${alamat}/api/masuk`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-proto': 'https' },
+    body: JSON.stringify({ peran: 'istri', kode: KODE }),
+  });
+  assert.match(balasan.headers.get('set-cookie'), /; Secure/);
+  assert.doesNotMatch((await masuk('suami')).lengkap, /Secure/);
+});
+
 test('masuk di HP lain mengeluarkan HP sebelumnya untuk peran yang sama', async () => {
   const lama = await masuk('istri');
   const baru = await masuk('istri');

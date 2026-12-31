@@ -3,8 +3,8 @@
 import { UMUR_SESI_DETIK } from './masuk.js';
 
 export const NAMA_COOKIE = 'sesi';
-// Tanpa "Secure" karena di Wi-Fi rumah aplikasi dibuka lewat http.
-const SIFAT_COOKIE = 'HttpOnly; SameSite=Strict; Path=/';
+// "Secure" hanya lewat HTTPS, karena di Wi-Fi rumah aplikasi dibuka lewat http.
+const sifatCookie = (lewatHttps) => `HttpOnly; SameSite=Strict; Path=/${lewatHttps ? '; Secure' : ''}`;
 
 export function buatRute({ pintuMasuk, ruang, album, komitmen, siaran }) {
   // Menjalankan perubahan, lalu memberi tahu kedua HP.
@@ -16,16 +16,16 @@ export function buatRute({ pintuMasuk, ruang, album, komitmen, siaran }) {
   return {
     'POST /api/masuk': {
       umum: true,
-      jalankan({ isi, balasan }) {
+      jalankan({ isi, balasan, lewatHttps }) {
         const token = pintuMasuk.masuk(isi.peran, isi.kode);
-        balasan.setHeader('Set-Cookie', `${NAMA_COOKIE}=${token}; Max-Age=${UMUR_SESI_DETIK}; ${SIFAT_COOKIE}`);
+        balasan.setHeader('Set-Cookie', `${NAMA_COOKIE}=${token}; Max-Age=${UMUR_SESI_DETIK}; ${sifatCookie(lewatHttps)}`);
         siaran.kabarkan('sesi');
       },
     },
     'POST /api/keluar': {
-      jalankan({ token, balasan }) {
+      jalankan({ token, balasan, lewatHttps }) {
         pintuMasuk.keluar(token);
-        balasan.setHeader('Set-Cookie', `${NAMA_COOKIE}=; Max-Age=0; ${SIFAT_COOKIE}`);
+        balasan.setHeader('Set-Cookie', `${NAMA_COOKIE}=; Max-Age=0; ${sifatCookie(lewatHttps)}`);
       },
     },
     'GET /api/keadaan': { jalankan: ({ peran }) => ruang.keadaan(peran) },

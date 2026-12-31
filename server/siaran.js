@@ -12,7 +12,8 @@ export function buatSiaran() {
 
   return {
     sambungkan(balasan) {
-      balasan.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
+      // X-Accel-Buffering: tanpa ini proxy nginx menahan kabar sampai menumpuk.
+      balasan.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
       balasan.write('retry: 2000\n\n');
       pendengar.add(balasan);
       balasan.on('close', () => pendengar.delete(balasan));

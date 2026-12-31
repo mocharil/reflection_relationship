@@ -65,7 +65,9 @@ export function buatAplikasi({ folderData, kodeRuang, sekarang = Date.now }) {
     if (!tujuan) throw new Penolakan('tidak-ada', 'Halaman ini tidak ada.');
 
     const isi = permintaan.method === 'GET' ? {} : await bacaIsi(permintaan);
-    const hasil = tujuan.jalankan({ isi, peran, token, alamat, balasan });
+    // Proxy di depan aplikasi yang menangani HTTPS, lalu memberi tahu lewat kepala ini.
+    const lewatHttps = permintaan.headers['x-forwarded-proto'] === 'https';
+    const hasil = tujuan.jalankan({ isi, peran, token, alamat, balasan, lewatHttps });
     if (!balasan.headersSent) kirimJson(balasan, 200, hasil ?? {});
   }
 

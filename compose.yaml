@@ -1,0 +1,18 @@
+services:
+  refleksi:
+    build: .
+    image: refleksi-kita
+    restart: unless-stopped
+    environment:
+      KODE_RUANG: ${KODE_RUANG:?Isi KODE_RUANG dengan 4 angka di berkas .env}
+    ports:
+      # Bawaannya hanya bisa dibuka dari server itu sendiri, yaitu oleh proxy HTTPS di depannya.
+      - "${ALAMAT_SERVER:-127.0.0.1}:${PORT_SERVER:-2026}:2026"
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:

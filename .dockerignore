@@ -1,0 +1,7 @@
+# Hanya yang disebut di bawah yang ikut ke dalam image, supaya .env dan data/ tidak pernah terbawa.
+*
+!package.json
+!server.js
+!bersama
+!server
+!public

@@ -20,6 +20,9 @@ const SKEMA = `
     sidik_token TEXT NOT NULL UNIQUE,
     berakhir_pada INTEGER NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS kode_salah (
+    waktu INTEGER NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS foto (
     id INTEGER PRIMARY KEY,
     berkas TEXT NOT NULL,
@@ -55,6 +58,9 @@ function perintahSesi(db) {
       db.prepare('INSERT OR REPLACE INTO sesi (peran, sidik_token, berakhir_pada) VALUES (?, ?, ?)').run(peran, sidikToken, berakhirPada),
     cariSesi: (sidikToken) => db.prepare('SELECT peran, berakhir_pada FROM sesi WHERE sidik_token = ?').get(sidikToken),
     hapusSesi: (sidikToken) => db.prepare('DELETE FROM sesi WHERE sidik_token = ?').run(sidikToken),
+    catatKodeSalah: (waktu) => db.prepare('INSERT INTO kode_salah (waktu) VALUES (?)').run(waktu),
+    hapusKodeSalahSebelum: (waktu) => db.prepare('DELETE FROM kode_salah WHERE waktu <= ?').run(waktu),
+    jumlahKodeSalah: () => db.prepare('SELECT COUNT(*) AS jumlah FROM kode_salah').get().jumlah,
   };
 }
 
