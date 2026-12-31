@@ -1,0 +1,12 @@
+{
+  "name": "refleksi-kita",
+  "version": "1.0.0",
+  "description": "Refleksi akhir tahun untuk berdua, berjalan di Wi-Fi rumah",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

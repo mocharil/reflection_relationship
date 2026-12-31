@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Satu gambar untuk tiap pertanyaan: id-nya "gambar-" ditambah id pertanyaan. Bidang gambar 240 x 100, tanah di y=90.
+       class="tokoh" adalah orang yang dibicarakan, class="lawan" orang satunya; warna dan hijabnya diatur di gaya.css.
+       data-tempat: "dalam" (rumah), "malam", atau kosong (luar, siang). -->
+  <defs>
+    <g id="bagian-badan">
+      <path d="M-16 5v-24a16 16 0 0 1 32 0V5z" fill="currentColor"/>
+      <circle cy="-46" r="12.5" fill="#f3d3b3"/>
+      <path class="rambut" d="M-12.8-45a12.8 13.4 0 0 1 25.6 0q-5-8.5-14-8.5-7 0-11.6 8.5z" fill="#3b241f"/>
+      <g class="hijab"><path d="M0-61.5C-10-61.5-15-54-15-46-15-38-16-33-18.5-27Q-12-17 0-16 12-17 18.5-27C16-33 15-38 15-46 15-54 10-61.5 0-61.5z" fill="#3f8f86"/><path d="M-9-35Q0-26 14-29" fill="none" stroke="#2f726b" stroke-width="1.5" stroke-linecap="round"/><ellipse cy="-45" rx="9.8" ry="10.5" fill="#f3d3b3"/></g>
+    </g>
+    <g id="bagian-orang"><g class="napas">
+      <use href="#bagian-badan"/>
+      <g fill="none" stroke="#3b241f" stroke-width="1.7" stroke-linecap="round"><path class="mata" d="M-4.5-45v1M4.5-45v1"/><path d="M-3.5-40.5q3.5 3 7 0"/></g></g>
+    </g>
+    <g id="bagian-orang-sedih"><g class="napas">
+      <use href="#bagian-badan"/>
+      <g fill="none" stroke="#3b241f" stroke-width="1.7" stroke-linecap="round"><path class="mata" d="M-4.5-44.5v1M4.5-44.5v1"/><path d="M-3-38.5q3-2.6 6 0"/></g></g>
+    </g>
+    <g id="bagian-orang-damai"><g class="napas">
+      <use href="#bagian-badan"/>
+      <g fill="none" stroke="#3b241f" stroke-width="1.7" stroke-linecap="round"><path d="M-6.5-44.5q2 2 4 0M2.5-44.5q2 2 4 0M-3-40q3 2.4 6 0"/></g></g>
+    </g>
+    <g id="bagian-kakak">
+      <path d="M-10.5 0v-11a10.5 10.5 0 0 1 21 0V0z" fill="#f0607c"/>
+      <circle cy="-28" r="9.5" fill="#f3d3b3"/>
+      <path d="M-9.7-27.5a9.7 10 0 0 1 19.4 0q-9-6.5-19.4 0z" fill="#3b241f"/>
+      <g fill="none" stroke="#3b241f" stroke-width="1.5" stroke-linecap="round"><path class="mata-kakak" d="M-3.3-26.5v.6M3.3-26.5v.6"/><path d="M-2.8-23q2.8 2.6 5.6 0"/></g>
+    </g>
+    <g id="bagian-adik">
+      <path d="M-10-7Q8-11 15-1 8 9-10 7z" fill="#f5c3cb"/>
+      <path d="M-2-8.5Q4 0-2 8" fill="none" stroke="#d99aa6" stroke-width="1.5"/>
+      <circle cx="-9" r="7.5" fill="#f3d3b3"/>
+      <g fill="none" stroke="#3b241f" stroke-width="1.3" stroke-linecap="round"><path d="M-12.5-.5q1.2 1.2 2.4 0M-8-.5q1.2 1.2 2.4 0M-10.5 3q1.2 1 2.4 0"/></g>
+    </g>
+    <path id="bagian-hati" d="M0 8C-10.5 1-10-8-5-8-2-8 0-5.5 0-3.5 0-5.5 2-8 5-8 10-8 10.5 1 0 8z" fill="#f4516c"/>
+    <path id="bagian-bintang" d="M0-8Q0 0 8 0 0 0 0 8 0 0-8 0 0 0 0-8z" fill="#ffe3b0"/>
+    <path id="bagian-bulan" d="M4-13A13 13 0 1 0 13 5 11 11 0 0 1 4-13z" fill="#fff3df"/>
+    <path id="bagian-awan" d="M-19 9a9 9 0 0 1 0-18A13 13 0 0 1 5-14 10 10 0 0 1 18-4a6.5 6.5 0 0 1 1 13z"/>
+    <path id="bagian-gelembung" d="M0 0 3-10H1A8 8 0 0 1-7-18V-29a8 8 0 0 1 8-8H40a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8H12z" fill="#fff3df"/>
+    <g id="bagian-pikiran" fill="#fff3df"><circle cx="-2" cy="-1" r="2.5"/><circle cx="3" cy="-8" r="4"/><rect x="-32" y="-54" width="76" height="43" rx="20"/></g>
+    <g id="bagian-koin"><circle r="8" fill="#e09a3e"/><circle r="8" cy="-1.5" fill="#ffd27d"/><circle r="4.5" cy="-1.5" fill="none" stroke="#c98427" stroke-width="1.5"/></g>
+    <g id="bagian-jam"><circle r="15" fill="#fff3df" stroke="#b98a5c" stroke-width="3"/><path d="M0-9V0l6 4" fill="none" stroke="#3b241f" stroke-width="2.4" stroke-linecap="round"/></g>
+    <g id="bagian-cangkir"><path d="M-8-13H8v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM8-11h3a3.5 3.5 0 0 1 0 7H8" fill="#fff3df"/><path d="M9-9.5h2a2 2 0 0 1 0 4H9z" fill="#6b4760"/><path class="uap" d="M-3-17q-3-3 0-6t0-6M4-17q-3-3 0-6t0-6" fill="none" stroke="#fff3df" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="bagian-kado"><path d="M-11-17h22V0h-22z" fill="#e8937c"/><path d="M-13-22h26v7h-26z" fill="#f2ab95"/><path d="M-2.5-22h5V0h-5z" fill="#ffe3b0"/><path d="M0-22q-10-9-9-2 3 3 9 2 6 1 9-2 1-7-9 2z" fill="none" stroke="#ffe3b0" stroke-width="2.5"/></g>
+    <g id="bagian-daun" fill="#97b87f"><path d="M-1 0h2v-13h-2z"/><path d="M0-9Q-12-8-12-18 0-19 0-9zM0-12q0-10 12-10Q12-12 0-12z"/></g>
+    <g id="bagian-kunci"><path d="M-7-4v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#b98a5c" stroke-width="3.5"/><rect x="-11" y="-5" width="22" height="17" rx="4" fill="#ffd27d"/><path d="M0 2v4" stroke="#3b241f" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="bagian-petir"><path d="M3-11-7 2h6l-3 9L8-3H1z" fill="#ffd27d"/></g>
+    <g id="bagian-hujan" stroke="#eaf3ff" stroke-width="2" stroke-linecap="round"><path class="hujan" d="M-14 0l-3 7M-4 2l-3 7M6 0l-3 7M16 2l-3 7"/></g>
+    <g id="bagian-sofa"><rect x="-46" y="-34" width="92" height="30" rx="10" fill="#7a4b5f"/><rect x="-54" y="-24" width="16" height="24" rx="7" fill="#8f5a6e"/><rect x="38" y="-24" width="16" height="24" rx="7" fill="#8f5a6e"/></g>
+    <g id="bagian-dudukan"><rect x="-39" y="-14" width="78" height="14" rx="5" fill="#8f5a6e"/></g>
+    <!-- Orang berbaring di ranjang, kepala di kiri. -->
+    <g id="bagian-ranjang">
+      <path d="M-56-32h6V0h-6zM50-20h6V0h-6z" fill="#8a5a43"/><path d="M-52-12H52v8H-52z" fill="#a97254"/>
+      <rect x="-49" y="-22" width="26" height="11" rx="5" fill="#fff3df"/>
+      <circle cx="-31" cy="-25" r="10.5" fill="#f3d3b3"/><path class="rambut" d="M-41.5-24a10.5 10.5 0 0 1 14-11.5q-9 2-14 11.5z" fill="#3b241f"/><g class="hijab"><path d="M-44-25a13 13 0 0 1 26-1q1 7 6 14h-22q-10-3-10-13z" fill="#3f8f86"/><ellipse cx="-30.5" cy="-24.5" rx="8.8" ry="9" fill="#f3d3b3"/></g>
+      <g fill="none" stroke="#3b241f" stroke-width="1.5" stroke-linecap="round"><path d="M-34-25.5q1.7 1.7 3.4 0M-27.5-25.5q1.7 1.7 3.4 0M-31-20.5q2 1.4 4 0"/></g>
+      <path d="M-22-10q0-16 16-16H34q16 0 16 14v4H-22z" fill="currentColor"/>
+    </g>
+    <g id="bagian-tidur" fill="none" stroke="#fff3df" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0h6l-6 7h6M11-12h8l-8 9h8"/></g>
+    <g id="bagian-celengan"><path d="M-14 6h6v9h-6zM8 6h6v9H8z" fill="#dc8e98"/><ellipse rx="22" ry="15" fill="#f2adb5"/><path d="M-12-12l-2-8 9 5z" fill="#dc8e98"/><rect x="-26" y="-4" width="8" height="9" rx="3" fill="#dc8e98"/><circle cx="-13" cy="-3" r="1.6" fill="#3b241f"/><path d="M-4-12H6" stroke="#8f4a55" stroke-width="2.5" stroke-linecap="round"/><path d="M22-2q6-1 4-6" fill="none" stroke="#dc8e98" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g id="bagian-hp"><rect x="-5" y="-9" width="10" height="18" rx="2" fill="#3b2a35" stroke="#b9a9b0" stroke-width="1.5"/></g>
+    <g id="bagian-daftar"><rect x="-15" y="-21" width="30" height="42" rx="4" fill="#fff3df"/><rect x="-6" y="-25" width="12" height="7" rx="2" fill="#b98a5c"/><g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-10-10l2 2 4-4M-10 2l2 2 4-4M-10 14l2 2 4-4" stroke="#5f9470"/><path d="M0-9h9M0 3h9M0 15h9" stroke="#b9a9b0"/></g></g>
+  </defs>
+
+  <!-- A. Kilas balik -->
+  <symbol id="gambar-momen-bahagia" viewBox="0 0 240 100">
+    <circle cx="120" cy="66" r="52" fill="#f0b36a" opacity=".22"/><circle cx="120" cy="66" r="36" fill="#f0b36a" opacity=".25"/>
+    <g class="tokoh"><path d="M100 64l12 8" class="lengan"/><use href="#bagian-orang" x="87" y="90"/></g>
+    <g class="lawan"><use href="#bagian-orang" x="153" y="90"/></g>
+    <use href="#bagian-kakak" x="120" y="84"/><use href="#bagian-adik" x="152" y="69"/>
+    <g class="lawan"><path d="M140 72q12 9 26 1" class="lengan"/></g>
+    <g class="melayang"><use href="#bagian-hati" x="120" y="24"/><use href="#bagian-bintang" x="52" y="34"/><use href="#bagian-bintang" x="190" y="26"/></g>
+  </symbol>
+  <symbol id="gambar-momen-berat" viewBox="0 0 240 100">
+    <use href="#bagian-awan" transform="translate(118 18) scale(1.9 1)" fill="#77708c"/>
+    <use href="#bagian-hujan" x="70" y="34"/><use href="#bagian-hujan" x="66" y="56"/><use href="#bagian-hujan" x="176" y="34"/><use href="#bagian-hujan" x="180" y="56"/>
+    <path d="M124 36v42" stroke="#b98a5c" stroke-width="2.5"/><path d="M82 46a42 20 0 0 1 84 0q-7-5-14 0-7-5-14 0-7-5-14 0-7-5-14 0-7-5-14 0-7-5-14 0z" fill="#e8937c" transform="translate(0 -8)"/>
+    <g class="tokoh"><use href="#bagian-orang-sedih" transform="translate(105 90) scale(.85)"/></g>
+    <g class="lawan"><use href="#bagian-orang" transform="translate(141 90) scale(.85)"/><path d="M133 70l-9-3" class="lengan"/></g>
+  </symbol>
+  <symbol id="gambar-disyukuri" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" x="84" y="90"/><path d="M95 66l22 2" class="lengan"/></g>
+    <path d="M120 40h40v42a8 8 0 0 1-8 8h-24a8 8 0 0 1-8-8z" fill="#fff3df" fill-opacity=".2" stroke="#fff3df" stroke-width="2"/><rect x="117" y="33" width="46" height="8" rx="3" fill="#b98a5c"/>
+    <use href="#bagian-hati" x="133" y="79"/><use href="#bagian-hati" x="150" y="76"/><use href="#bagian-bintang" x="131" y="61"/><use href="#bagian-bintang" x="149" y="57"/>
+    <g class="melayang"><use href="#bagian-bintang" x="140" y="19"/><use href="#bagian-hati" transform="translate(166 20) scale(.7)"/><use href="#bagian-bintang" transform="translate(118 14) scale(.7)"/></g>
+  </symbol>
+  <symbol id="gambar-kelahiran-adik" data-tempat="dalam" viewBox="0 0 240 100">
+    <circle cx="120" cy="58" r="40" fill="#ffe3b0" opacity=".2"/><circle cx="120" cy="60" r="26" fill="#ffe3b0" opacity=".25"/>
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(76 90) rotate(6)"/></g><g class="lawan"><use href="#bagian-orang-damai" transform="translate(164 90) rotate(-6)"/></g>
+    <path d="M94 68h52l-6 17h-40z" fill="#a97254"/><path d="M99 85v5M141 85v5" stroke="#8a5a43" stroke-width="4"/>
+    <use href="#bagian-adik" transform="translate(119 61) scale(1.35)"/>
+    <g class="melayang"><use href="#bagian-bintang" transform="translate(120 20) scale(1.5)"/><use href="#bagian-hati" transform="translate(96 30) scale(.6)"/><use href="#bagian-hati" transform="translate(145 30) scale(.6)"/></g>
+  </symbol>
+  <symbol id="gambar-satu-kata" data-tempat="dalam" viewBox="0 0 240 100">
+    <rect x="66" y="16" width="108" height="72" rx="8" fill="#fff3df"/><path d="M66 24a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v13H66z" fill="#e8937c"/>
+    <path d="M88 10v13M152 10v13" stroke="#b98a5c" stroke-width="5" stroke-linecap="round"/>
+    <text x="120" y="64" text-anchor="middle" font-size="25" font-weight="700" fill="#3b241f">2026</text><path d="M88 77h50" stroke="#b9a9b0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+    <g transform="translate(144 78) rotate(-42)"><path d="M0-4h36v8H0z" fill="#f0b36a"/><path d="M0-4-9 0 0 4z" fill="#f3d3b3"/><path d="M36-4h6v8h-6z" fill="#e8937c"/></g>
+  </symbol>
+
+  <!-- B. Seberapa kenal pasangan -->
+  <symbol id="gambar-makanan-penghibur" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" x="120" y="88"/></g><path d="M50 74h140v6H50z" fill="#a97254"/><path d="M62 80h6v10h-6zM172 80h6v10h-6z" fill="#8a5a43"/>
+    <path d="M101 60h38q0 14-12 14h-14q-12 0-12-14z" fill="#e8937c"/><path d="M103 60q4-7 9-3 4-5 9-1 5-5 9 0 5-3 7 4z" fill="#ffe3b0"/>
+    <path class="uap" d="M146 55q-3-3 0-6t0-6M94 55q-3-3 0-6t0-6" fill="none" stroke="#fff3df" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+    <use href="#bagian-cangkir" x="72" y="74"/><path d="M158 74V62l20-5v17z" fill="#fff3df"/><path d="M158 66l20-4v4l-20 4z" fill="#dc8e98"/><circle cx="170" cy="55" r="3.5" fill="#e5604f"/>
+  </symbol>
+  <symbol id="gambar-sumber-stres" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-sedih" x="120" y="90"/></g>
+    <path d="M106 22c-6-14 20-20 24-8s-22 14-18 4 28-10 24 4-26 8-20 0 18-6 14 2" fill="none" stroke="#f9aaaa" stroke-width="2.2" stroke-linecap="round"/>
+    <use href="#bagian-jam" transform="translate(68 36)"/><path d="M44 64h28v24l-4-3-5 3-5-3-5 3-5-3-4 3z" fill="#fff3df"/><path d="M50 71h16M50 77h10" stroke="#b9a9b0" stroke-width="2.5"/>
+    <path d="M166 68h34l-5 21h-24z" fill="#a97254"/><path d="M169 68q2-12 12-8 9-9 17 8z" fill="#97b8c9"/><path d="M168 24h30v20h-30z" fill="#3b2a35" stroke="#b9a9b0" stroke-width="2"/><path d="M162 47h42" stroke="#b9a9b0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M90 44l8 3M150 44l-8 3M88 70l10-3M156 70l-14-3" stroke="#f9aaaa" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gambar-bahasa-kasih" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="142" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="84" y="90"/><path d="M94 68l12 0" class="lengan"/></g>
+    <use href="#bagian-kado" transform="translate(113 76) scale(.85)"/>
+    <g transform="translate(66 38) scale(-.85 .85)"><use href="#bagian-gelembung"/><use href="#bagian-hati" x="20" y="-23"/></g>
+    <g class="melayang"><use href="#bagian-hati" x="142" y="18"/><use href="#bagian-hati" transform="translate(166 30) scale(.7)"/></g>
+    <use href="#bagian-jam" transform="translate(190 34) scale(.9)"/><use href="#bagian-cangkir" x="188" y="90"/>
+  </symbol>
+  <symbol id="gambar-dua-jam-luang" viewBox="0 0 240 100">
+    <circle cx="74" cy="50" r="35" fill="#fff3df" stroke="#b98a5c" stroke-width="4"/><path d="M74 50V20a30 30 0 0 1 26 15z" fill="#f0b36a"/><path d="M74 50V24M74 50l22-13" stroke="#3b241f" stroke-width="3.5" stroke-linecap="round"/><path d="M74 78v3M46 50h-3M105 50h-3" stroke="#3b241f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M124 90V40M208 90V40" stroke="#a97254" stroke-width="5" stroke-linecap="round"/>
+    <g class="ayun"><path d="M124 48q38 48 84 0" fill="none" stroke="#e8937c" stroke-width="7" stroke-linecap="round"/><g class="tokoh"><path d="M152 63q22 14 42-6" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></g><g class="tokoh"><circle cx="143" cy="48" r="11" fill="#f3d3b3"/><path class="rambut" d="M132 48a11 11 0 0 1 13-11q-9 3-13 11z" fill="#3b241f"/><g class="hijab"><path d="M130 48a13 13 0 0 1 26-1q1 9 8 16-10 8-22 0-12-4-12-15z" fill="#3f8f86"/><ellipse cx="143.5" cy="48.5" rx="9" ry="9.3" fill="#f3d3b3"/></g></g><path d="M139 48q1.7 1.7 3.4 0M146 48q1.7 1.7 3.4 0M142 53q2.5 1.7 5 0" fill="none" stroke="#3b241f" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g class="melayang"><use href="#bagian-tidur" x="166" y="28"/></g>
+  </symbol>
+  <symbol id="gambar-dirindukan" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" x="70" y="90"/></g>
+    <circle cx="92" cy="42" r="3" fill="#fff3df"/><circle cx="102" cy="36" r="5" fill="#fff3df"/><rect x="110" y="8" width="96" height="66" rx="28" fill="#fff3df"/>
+    <path d="M124 63q34-12 68 0l-6 7h-56z" fill="#97b87f"/>
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(148 65) scale(.6)"/></g><g class="lawan"><use href="#bagian-orang" transform="translate(170 65) scale(.6)"/></g><use href="#bagian-hati" transform="translate(159 20) scale(.8)"/>
+  </symbol>
+  <symbol id="gambar-ketakutan" viewBox="0 0 240 100">
+    <use href="#bagian-awan" transform="translate(120 20) scale(3 1.15)" fill="#4d4058"/><text x="82" y="26" font-size="17" font-weight="700" fill="#b9a9b0">?</text><text x="150" y="26" font-size="17" font-weight="700" fill="#b9a9b0">?</text>
+    <g class="tokoh"><use href="#bagian-orang-sedih" x="120" y="92"/><path d="M108 66Q88 66 86 78M132 66Q152 66 154 76" class="lengan"/></g>
+    <use href="#bagian-kakak" x="94" y="90"/><use href="#bagian-adik" x="148" y="80"/>
+    <path d="M66 90V74a54 50 0 0 1 108 0v16" fill="none" stroke="#ffe3b0" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gambar-setelah-hari-berat" data-tempat="malam" viewBox="0 0 240 100">
+    <use href="#bagian-sofa" x="112" y="90"/><g class="tokoh"><use href="#bagian-orang-sedih" transform="translate(106 86) rotate(-9)"/></g><use href="#bagian-dudukan" x="112" y="90"/>
+    <g class="tokoh"><path d="M98 78h28v10" class="lengan"/></g>
+    <rect x="138" y="16" width="44" height="22" rx="5" fill="none" stroke="#fff3df" stroke-width="3"/><path d="M185 23v8" stroke="#fff3df" stroke-width="4" stroke-linecap="round"/><rect x="142.5" y="20.5" width="8" height="13" rx="2" fill="#f4516c"/>
+    <path d="M52 90l4-14h12l4 14z" fill="#8a5a43"/><path d="M57 76q5-8 10 0" fill="none" stroke="#8a5a43" stroke-width="3"/><use href="#bagian-bulan" x="54" y="28"/>
+  </symbol>
+  <symbol id="gambar-saat-ditunggu" viewBox="0 0 240 100">
+    <path d="M44 74Q120-34 196 74" fill="none" stroke="#fff3df" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <path d="M32 76a13 13 0 0 1 26 0z" fill="#f0954f"/><path d="M45 56v-5M29 62l-4-3M61 62l4-3" stroke="#f0954f" stroke-width="2.5" stroke-linecap="round"/><path d="M26 77h38" stroke="#fff3df" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="120" cy="20" r="11" fill="#ffd27d"/><path d="M120 4V1M104 20h-4M140 20h-4M108.5 8.5l-2-2M131.5 8.5l2-2" stroke="#ffd27d" stroke-width="2.5" stroke-linecap="round"/>
+    <use href="#bagian-bulan" x="194" y="64"/><use href="#bagian-bintang" transform="translate(212 46) scale(.7)"/>
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(120 90) scale(.85)"/></g>
+  </symbol>
+  <symbol id="gambar-rezeki-tak-terduga" viewBox="0 0 240 100">
+    <g class="tokoh"><path d="M94 66 78 48M116 66l16-18" class="lengan"/><use href="#bagian-orang" x="105" y="90"/></g>
+    <g class="melayang"><path d="M136 28a26 22 0 0 1 52 0z" fill="#e8937c"/><path d="M153 28a9 22 0 0 1 18 0z" fill="#f2ab95"/><path d="M137 28l17 20M187 28l-17 20" stroke="#fff3df" stroke-width="1.5"/><rect x="146" y="46" width="32" height="21" rx="3" fill="#fff3df"/><path d="M146 48l16 11 16-11" fill="none" stroke="#b98a5c" stroke-width="2"/></g>
+    <use href="#bagian-koin" x="62" y="36"/><use href="#bagian-koin" x="82" y="22"/><use href="#bagian-koin" x="126" y="24"/><use href="#bagian-koin" x="150" y="86"/><use href="#bagian-koin" x="164" y="87"/><use href="#bagian-koin" x="157" y="80"/>
+  </symbol>
+  <symbol id="gambar-pembuat-senyum" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(88 90) scale(1.15)"/></g><circle cx="80" cy="42" r="3" fill="#f4516c" opacity=".5"/><circle cx="96" cy="42" r="3" fill="#f4516c" opacity=".5"/>
+    <g transform="translate(150 90)"><g class="lompat"><path d="M-9-16-20-26M9-16l11-11" stroke="#f0607c" stroke-width="5.5" stroke-linecap="round"/><use href="#bagian-kakak"/></g></g>
+    <path d="M178 90V72" stroke="#97b87f" stroke-width="2.5"/><g fill="#f5c3cb"><circle cx="178" cy="64" r="4.5"/><circle cx="172" cy="69" r="4.5"/><circle cx="184" cy="69" r="4.5"/><circle cx="174.5" cy="75" r="4.5"/><circle cx="181.5" cy="75" r="4.5"/></g><circle cx="178" cy="70" r="3.5" fill="#ffd27d"/>
+    <g class="melayang"><use href="#bagian-hati" x="120" y="30"/><use href="#bagian-hati" transform="translate(132 16) scale(.65)"/><use href="#bagian-bintang" x="56" y="26"/></g>
+  </symbol>
+
+  <!-- C. Apresiasi -->
+  <symbol id="gambar-dikagumi" viewBox="0 0 240 100">
+    <path d="M142 0 104 90h76z" fill="#ffe3b0" opacity=".2"/>
+    <g class="lawan"><use href="#bagian-orang" transform="translate(142 78) scale(.95)"/></g><rect x="112" y="78" width="60" height="12" rx="3" fill="#a97254"/>
+    <g class="melayang"><use href="#bagian-bintang" x="112" y="30"/><use href="#bagian-bintang" transform="translate(142 10) scale(1.25)"/><use href="#bagian-bintang" x="172" y="30"/></g>
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(76 90) scale(.9)"/><path d="M84 70l12-8" class="lengan"/></g><path d="M99 52l3-4M103 57l5-2" stroke="#fff3df" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gambar-tiga-sifat" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="lawan"><use href="#bagian-orang" x="120" y="90"/></g>
+    <g class="melayang"><g transform="translate(62 46)"><path d="M-7 12-10 28l10-5 10 5-3-16z" fill="#e8937c"/><circle r="17" fill="#fff3df"/><use href="#bagian-hati"/></g>
+    <g transform="translate(178 46)"><path d="M-7 12-10 28l10-5 10 5-3-16z" fill="#e8937c"/><circle r="17" fill="#fff3df"/><path d="M0-10l9 3v6q0 7-9 11-9-4-9-11v-6z" fill="#6fa39b"/><path d="M-4 0l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>
+    <g transform="translate(120 15) scale(.8)"><circle r="17" fill="#fff3df"/><path d="M0-11 3-3.5l8 .5-6 5 2 8-7-4.5L-7 10l2-8-6-5 8-.5z" fill="#f0b36a"/></g></g>
+  </symbol>
+  <symbol id="gambar-pengorbanan" data-tempat="malam" viewBox="0 0 240 100">
+    <use href="#bagian-bulan" x="116" y="22"/><use href="#bagian-bintang" transform="translate(142 16) scale(.6)"/><use href="#bagian-bintang" transform="translate(94 14) scale(.5)"/>
+    <g class="tokoh"><use href="#bagian-ranjang" transform="translate(80 90) scale(.95)"/></g><g class="melayang"><use href="#bagian-tidur" x="64" y="46"/></g>
+    <g class="lawan"><use href="#bagian-orang-damai" x="172" y="90"/></g><use href="#bagian-adik" x="172" y="65"/><g class="lawan"><path d="M158 70q14 9 28 0" class="lengan"/></g>
+    <path d="M194 40v14l10-3" fill="none" stroke="#ffe3b0" stroke-width="2.2" stroke-linecap="round"/><circle cx="191.5" cy="54" r="3" fill="#ffe3b0"/><circle cx="201.5" cy="51" r="3" fill="#ffe3b0"/><path d="M194 40l10-3v14" fill="none" stroke="#ffe3b0" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="gambar-kelebihan-orang-tua" data-tempat="dalam" viewBox="0 0 240 100">
+    <use href="#bagian-sofa" transform="translate(120 90) scale(1.2 1)"/><g class="lawan"><use href="#bagian-orang" x="120" y="86"/></g><use href="#bagian-kakak" x="90" y="82"/><use href="#bagian-adik" transform="translate(154 68) rotate(12)"/>
+    <use href="#bagian-dudukan" transform="translate(120 90) scale(1.2 .8)"/>
+    <path d="M120 66q-9-6-20-3v16q11-3 20 3 9-6 20-3V63q-11-3-20 3z" fill="#fff3df"/><path d="M120 66v16M105 69q6-1 10 2M125 71q4-3 10-2" fill="none" stroke="#b98a5c" stroke-width="1.7"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(120 16) scale(.9)"/><use href="#bagian-hati" transform="translate(92 32) scale(.6)"/><use href="#bagian-hati" transform="translate(150 34) scale(.6)"/></g>
+  </symbol>
+
+  <!-- D. Area bertumbuh -->
+  <symbol id="gambar-perbaiki-diri" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="80" y="90"/></g>
+    <rect x="116" y="12" width="48" height="76" rx="24" fill="#b98a5c"/><rect x="121" y="17" width="38" height="66" rx="19" fill="#8fa9b8"/>
+    <g class="tokoh" opacity=".85"><use href="#bagian-orang-damai" transform="translate(140 81) scale(.92)"/></g><path d="M127 34l9-11M128 44l16-19" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><path d="M126 90h28" stroke="#8a5a43" stroke-width="5" stroke-linecap="round"/>
+    <path d="M179 76h24l-3 14h-18z" fill="#e8937c"/><use href="#bagian-daun" transform="translate(191 76) scale(1.3)"/>
+  </symbol>
+  <symbol id="gambar-meminta-maaf" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-sedih" transform="translate(84 90) rotate(5)"/><path d="M96 68l16-4" class="lengan"/></g><g class="lawan"><use href="#bagian-orang-damai" x="156" y="90"/></g>
+    <path d="M115 72V52" stroke="#97b87f" stroke-width="2.5" stroke-linecap="round"/><g fill="#f4516c"><circle cx="115" cy="42" r="4.5"/><circle cx="109" cy="47" r="4.5"/><circle cx="121" cy="47" r="4.5"/><circle cx="111.5" cy="53" r="4.5"/><circle cx="118.5" cy="53" r="4.5"/></g><circle cx="115" cy="48" r="3.5" fill="#ffd27d"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(124 18) scale(1.5)"/><g transform="translate(124 17) rotate(-35)"><rect x="-10" y="-3.5" width="20" height="7" rx="3.5" fill="#ffe3b0"/><path d="M-2-1v2M2-1v2" stroke="#b98a5c" stroke-width="1.4"/></g></g>
+  </symbol>
+  <symbol id="gambar-aku-merasa" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" x="72" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="176" y="90"/></g>
+    <path d="M90 48l10-9a10 10 0 0 1-2-6V20a10 10 0 0 1 10-10h38a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-38z" fill="#fff3df"/><use href="#bagian-hati" transform="translate(127 27) scale(1.2)"/>
+    <path d="M106 90h36M124 90V72" stroke="#a97254" stroke-width="4" stroke-linecap="round"/><path d="M102 70h44" stroke="#a97254" stroke-width="5" stroke-linecap="round"/><use href="#bagian-cangkir" transform="translate(112 68) scale(.65)"/><use href="#bagian-cangkir" transform="translate(134 68) scale(.65)"/>
+  </symbol>
+
+  <!-- E. Tim orang tua -->
+  <symbol id="gambar-pembagian-tugas" data-tempat="dalam" viewBox="0 0 240 100">
+    <path d="M120 24v60M104 88h32" stroke="#b98a5c" stroke-width="5" stroke-linecap="round"/><path d="M74 34l92-10" stroke="#b98a5c" stroke-width="5" stroke-linecap="round"/><circle cx="120" cy="28" r="6" fill="#ffd27d"/>
+    <path d="M74 34 58 64M74 34l16 30M166 24l-16 30M166 24l16 30" stroke="#fff3df" stroke-width="1.5"/><path d="M52 64h44q-4 12-22 12T52 64zM144 54h44q-4 12-22 12t-22-12z" fill="#e0c39c"/>
+    <path d="M58 63q2-12 11-8 10-9 20 8z" fill="#97b8c9"/><path d="M78 63V49h6v14z" fill="#fff3df"/><path d="M160 53V38h12v15z" fill="#fff3df"/><path d="M162 38v-4h8v4z" fill="#e8937c"/>
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(32 90) scale(.85)"/></g><g class="lawan"><use href="#bagian-orang" transform="translate(208 90) scale(.85)"/></g>
+  </symbol>
+  <symbol id="gambar-beban-pikiran" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><path d="M108 70 98 48M132 70l10-22" class="lengan"/><use href="#bagian-orang-sedih" transform="translate(120 90) scale(.8)"/></g>
+    <g class="goyang"><rect x="90" y="30" width="60" height="15" rx="3" fill="#a97254"/><rect x="97" y="16" width="44" height="14" rx="3" fill="#e8937c"/><rect x="106" y="3" width="30" height="13" rx="3" fill="#97b8c9"/><path d="M120 30v15M119 16v14M121 3v13" stroke="#fff3df" stroke-opacity=".6" stroke-width="3"/></g>
+    <rect x="46" y="38" width="26" height="25" rx="4" fill="#fff3df"/><path d="M46 45h26" stroke="#e8937c" stroke-width="6"/><path d="M53 54h3M62 54h3" stroke="#3b241f" stroke-width="3"/>
+    <path d="M170 34h26v30l-4-3-4.5 3-4.5-3-4.5 3-4.5-3-4 3z" fill="#fff3df"/><path d="M176 42h14M176 49h9" stroke="#b9a9b0" stroke-width="2.5"/>
+    <g class="melayang" fill="#ffe3b0" font-size="16" font-weight="700"><text x="78" y="30">!</text><text x="156" y="28">?</text></g>
+  </symbol>
+  <symbol id="gambar-kualitas-tidur" data-tempat="malam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-ranjang" transform="translate(116 90) scale(1.25)"/></g><use href="#bagian-bulan" transform="translate(176 26) scale(1.1)"/><use href="#bagian-bintang" transform="translate(150 18) scale(.7)"/><use href="#bagian-bintang" transform="translate(202 44) scale(.6)"/>
+    <g class="melayang"><use href="#bagian-tidur" transform="translate(98 34) scale(1.2)"/></g>
+    <path d="M196 72h22v18h-22z" fill="#8a5a43"/><use href="#bagian-jam" transform="translate(207 62) scale(.6)"/>
+  </symbol>
+  <symbol id="gambar-waktu-sendiri" data-tempat="malam" viewBox="0 0 240 100">
+    <circle cx="160" cy="38" r="38" fill="#ffd27d" opacity=".16"/><path d="M160 90V34M150 90h20" stroke="#b98a5c" stroke-width="3.5" stroke-linecap="round"/><path d="M150 18h20l8 18h-36z" fill="#ffd27d"/>
+    <rect x="86" y="40" width="52" height="46" rx="14" fill="#7a4b5f"/><g class="tokoh"><use href="#bagian-orang-damai" x="112" y="86"/></g><rect x="80" y="62" width="14" height="28" rx="6" fill="#8f5a6e"/><rect x="130" y="62" width="14" height="28" rx="6" fill="#8f5a6e"/><rect x="90" y="80" width="44" height="10" rx="4" fill="#8f5a6e"/>
+    <path d="M112 67q-7-5-15-2v12q8-3 15 2 7-5 15-2V65q-8-3-15 2z" fill="#fff3df"/><path d="M112 67v12" stroke="#b98a5c" stroke-width="1.7"/>
+    <path d="M50 72h20v4H50zM58 76h4v14h-4z" fill="#a97254"/><use href="#bagian-cangkir" transform="translate(60 72) scale(.9)"/>
+  </symbol>
+  <symbol id="gambar-mendampingi-kakak" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="76" y="90"/><path d="M88 68l18 8" class="lengan"/></g><g class="lawan"><use href="#bagian-orang" x="160" y="90"/></g><use href="#bagian-adik" x="164" y="67"/><g class="lawan"><path d="M176 71q-12 8-28 1L130 77" class="lengan"/></g>
+    <circle cx="118" cy="66" r="29" fill="#ffe3b0" opacity=".2"/><path d="M110 78l-5-2M126 78l5-2" stroke="#e8937c" stroke-width="5" stroke-linecap="round"/><use href="#bagian-kakak" transform="translate(118 90) scale(1.1)"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(118 30) scale(1.3)"/></g>
+  </symbol>
+  <symbol id="gambar-pola-asuh" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="62" y="90"/><path d="M74 66l16-12" class="lengan"/></g><g class="lawan"><use href="#bagian-orang" x="178" y="90"/><path d="M166 66l-16-12" class="lengan"/></g>
+    <path class="tokoh" d="M86 22h28v9a6.5 6.5 0 1 1 0 12v9H86z" fill="currentColor"/><path class="lawan" d="M126 22h28v30h-28v-7a8.5 8.5 0 1 0 0-16z" fill="currentColor"/>
+    <use href="#bagian-kakak" transform="translate(120 90) scale(.9)"/><g class="melayang"><use href="#bagian-bintang" transform="translate(120 10) scale(.7)"/></g>
+  </symbol>
+  <symbol id="gambar-bantuan-dibutuhkan" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="70" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="170" y="90"/></g>
+    <path d="M94 56h52l-6 28h-40z" fill="#a97254"/><path d="M96 65h48M98 74h44" stroke="#8a5a43" stroke-width="2"/><path d="M96 56q3-14 14-9 6-13 17-4 13-3 17 13z" fill="#97b8c9"/><path d="M112 56q2-10 12-7l5 7z" fill="#f5c3cb"/>
+    <g class="tokoh"><path d="M80 68l18 4" class="lengan"/></g><g class="lawan"><path d="M160 68l-18 4" class="lengan"/></g>
+    <g class="melayang"><use href="#bagian-hati" x="120" y="20"/></g>
+  </symbol>
+
+  <!-- F. Komunikasi dan konflik -->
+  <symbol id="gambar-gaya-marah" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-badan" x="120" y="90"/></g><path d="M112.5 42.5l5 2.5M127.5 42.5l-5 2.5M116 52h8" fill="none" stroke="#3b241f" stroke-width="2" stroke-linecap="round"/><circle cx="115.5" cy="47" r="1.3" fill="#3b241f"/><circle cx="124.5" cy="47" r="1.3" fill="#3b241f"/>
+    <use href="#bagian-awan" transform="translate(120 18) scale(1.3 .9)" fill="#77708c"/><use href="#bagian-petir" transform="translate(96 36) scale(.9)"/><use href="#bagian-petir" transform="translate(146 36) scale(.9)"/>
+    <g transform="translate(166 56)"><use href="#bagian-gelembung"/><path d="M12-23h.1M20-23h.1M28-23h.1" stroke="#3b241f" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g transform="translate(74 56) scale(-1 1)"><use href="#bagian-gelembung"/><use href="#bagian-petir" transform="translate(20 -23) scale(.85)"/></g>
+  </symbol>
+  <symbol id="gambar-merasa-didengar" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="68" y="90"/></g><g class="lawan"><use href="#bagian-orang-damai" transform="translate(172 90) rotate(-7)"/><path d="M158 66q-10-6-6-20" class="lengan"/></g>
+    <g transform="translate(86 44)"><use href="#bagian-gelembung"/><path d="M4-28h32M4-20h22" stroke="#b98a5c" stroke-width="3" stroke-linecap="round"/></g>
+    <path d="M140 30q5 6 0 12M147 26q8 10 0 20" fill="none" stroke="#ffe3b0" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M100 74h40v5h-40zM106 79h4v11h-4zM130 79h4v11h-4z" fill="#a97254"/><rect x="110" y="70" width="20" height="4" rx="2" fill="#b9a9b0"/>
+  </symbol>
+  <symbol id="gambar-cara-berbaikan" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" transform="translate(98 90) rotate(6)"/></g><g class="lawan"><use href="#bagian-orang-damai" transform="translate(144 90) rotate(-6)"/><path d="M138 66q-14 10-36 6" class="lengan"/></g><g class="tokoh"><path d="M112 70q10-3 26 0" class="lengan"/></g>
+    <g class="melayang" transform="translate(0 0)"><use href="#bagian-hati" transform="translate(122 17) scale(1.5)"/><path d="M122 9l-3 5 5 4-3 7" fill="none" stroke="#7d2f2f" stroke-width="1.5"/><path d="M117 13h7M118 19h8" stroke="#fff3df" stroke-width="2" stroke-linecap="round"/></g>
+    <use href="#bagian-cangkir" x="184" y="90"/><use href="#bagian-awan" transform="translate(56 26) scale(.9)" fill="#77708c" opacity=".6"/><circle cx="74" cy="20" r="9" fill="#ffd27d"/>
+  </symbol>
+  <symbol id="gambar-sulit-diucapkan" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" x="86" y="90"/></g>
+    <g transform="translate(108 52) scale(1.45 1.15)"><use href="#bagian-gelembung"/></g><use href="#bagian-kunci" transform="translate(134 27) scale(.9)"/>
+    <path d="M156 27h.1M164 27h.1M172 27h.1" stroke="#b98a5c" stroke-width="5" stroke-linecap="round"/>
+    <use href="#bagian-hati" transform="translate(86 74) scale(.7)"/>
+  </symbol>
+
+  <!-- G. Waktu berdua -->
+  <symbol id="gambar-puas-waktu-berdua" data-tempat="malam" viewBox="0 0 240 100">
+    <use href="#bagian-bulan" transform="translate(176 26) scale(1.2)"/><use href="#bagian-bintang" transform="translate(60 24) scale(.7)"/><use href="#bagian-bintang" transform="translate(148 14) scale(.6)"/>
+    <g class="tokoh"><use href="#bagian-orang" x="102" y="76"/></g><g class="lawan"><use href="#bagian-orang" x="138" y="76"/></g>
+    <path d="M70 68h100v6H70zM66 76h108v6H66z" fill="#a97254"/><path d="M76 82h5v8h-5zM159 82h5v8h-5z" fill="#8a5a43"/><use href="#bagian-cangkir" transform="translate(76 76) scale(.75)"/><use href="#bagian-cangkir" transform="translate(162 76) scale(.75)"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(120 14) scale(.9)"/></g>
+  </symbol>
+  <symbol id="gambar-dekat-emosional" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="66" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="174" y="90"/></g>
+    <path d="M66 74C94 96 100 40 120 58s26 38 54 16" fill="none" stroke="#f4516c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 6"/><use href="#bagian-hati" x="66" y="73"/><use href="#bagian-hati" x="174" y="73"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(120 38) scale(1.7)"/></g>
+  </symbol>
+  <symbol id="gambar-nyaman-fisik" data-tempat="dalam" viewBox="0 0 240 100">
+    <use href="#bagian-sofa" transform="translate(120 90) scale(1.15 1.1)"/><g class="tokoh"><use href="#bagian-orang-damai" transform="translate(99 86) rotate(5)"/></g><g class="lawan"><use href="#bagian-orang-damai" transform="translate(143 86) rotate(-5)"/></g>
+    <path d="M80 90V76q0-14 16-14h48q16 0 16 14v14z" fill="#e8937c"/><path d="M80 78h80M100 62v28M120 62v28M140 62v28" stroke="#fff3df" stroke-opacity=".35" stroke-width="2.5"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(120 16) scale(.9)"/></g>
+  </symbol>
+  <symbol id="gambar-ide-kencan" data-tempat="malam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="54" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="132" y="90"/></g>
+    <circle cx="93" cy="48" r="20" fill="#ffd27d" opacity=".2"/><path d="M72 70h42v5H72zM91 75h4v15h-4z" fill="#a97254"/><path d="M90 56h6v14h-6z" fill="#fff3df"/><path class="api" d="M93 44q6 7 0 11-6-4 0-11z" fill="#f0954f"/><path d="M76 66h9v4h-9zM101 66h9v4h-9z" fill="#e8937c"/>
+    <rect x="164" y="30" width="54" height="42" rx="5" fill="#3a2b4a" stroke="#a97254" stroke-width="4"/><g transform="translate(180 72) scale(.7)"><circle cy="-13" r="9.5" fill="#f3d3b3"/><path d="M-9.7-13a9.7 10 0 0 1 19.4 0q-9-6.5-19.4 0z" fill="#3b241f"/><path d="M-5-11.5q1.5 1.5 3 0M2-11.5q1.5 1.5 3 0" fill="none" stroke="#3b241f" stroke-width="1.6"/></g><use href="#bagian-adik" transform="translate(203 64) scale(.75)"/><path d="M164 69h54v5h-54z" fill="#97b8c9"/>
+    <g class="melayang"><use href="#bagian-tidur" transform="translate(190 46) scale(.8)"/><use href="#bagian-hati" transform="translate(93 22) scale(.9)"/></g>
+  </symbol>
+
+  <!-- H. Rapor 8 area -->
+  <symbol id="gambar-rapor-komunikasi" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="76" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="164" y="90"/></g>
+    <g class="tokoh"><path d="M94 46l4-9h-2a7 7 0 0 1-7-7V17a7 7 0 0 1 7-7h32a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7h-23z" fill="currentColor"/></g><g class="lawan"><path d="M146 64l-4-9h2a7 7 0 0 0 7-7V37a7 7 0 0 0-7-7h-30a7 7 0 0 0-7 7v11a7 7 0 0 0 7 7h22z" fill="currentColor" stroke="#3d2538" stroke-width="2.5"/></g>
+    <path d="M97 19h26M97 26h8M116 39h26M116 46h17" stroke="#2b1a24" stroke-opacity=".6" stroke-width="2.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="gambar-rapor-kepercayaan" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="66" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="174" y="90"/></g>
+    <path d="M120 14l27 9v22q0 24-27 36-27-12-27-36V23z" fill="#6fa39b"/><path d="M120 14l27 9v22q0 24-27 36z" fill="#5b8c85"/><use href="#bagian-hati" transform="translate(120 45) scale(1.8)"/><path d="M112 44l6 6 11-12" fill="none" stroke="#fff3df" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="tokoh"><path d="M78 68l15-6" class="lengan"/></g><g class="lawan"><path d="M162 68l-15-6" class="lengan"/></g>
+  </symbol>
+  <symbol id="gambar-rapor-mengasuh" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="58" y="90"/><path d="M71 66l17-6" class="lengan"/></g><g class="lawan"><use href="#bagian-orang" x="130" y="90"/><path d="M117 66l-17-6M142 68l20-4" class="lengan"/></g>
+    <path d="M87 63l-3-4M101 63l3-4" stroke="#e8937c" stroke-width="5" stroke-linecap="round"/><use href="#bagian-kakak" x="94" y="78"/>
+    <path d="M168 60h38q0 18-19 18t-19-18z" fill="#97b8c9"/><path d="M187 60V42q19 0 19 18z" fill="#7d9fb1"/><path d="M168 60l-8-4" stroke="#fff3df" stroke-width="3" stroke-linecap="round"/><circle cx="177" cy="84" r="6" fill="none" stroke="#fff3df" stroke-width="3"/><circle cx="198" cy="84" r="6" fill="none" stroke="#fff3df" stroke-width="3"/><circle cx="178" cy="55" r="6.5" fill="#f3d3b3"/><path d="M175 55q1 1 2 0M179.5 55q1 1 2 0" fill="none" stroke="#3b241f" stroke-width="1.2"/>
+    <g class="melayang"><use href="#bagian-hati" x="94" y="24"/></g>
+  </symbol>
+  <symbol id="gambar-rapor-keuangan" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="66" y="90"/><path d="M78 66l16-14" class="lengan"/></g><g class="lawan"><use href="#bagian-orang" x="174" y="90"/><path d="M162 66l-16-14" class="lengan"/></g>
+    <use href="#bagian-celengan" transform="translate(120 70) scale(1.3)"/><use href="#bagian-koin" x="98" y="44"/><use href="#bagian-koin" x="142" y="44"/><g class="melayang"><use href="#bagian-koin" x="121" y="32"/></g>
+  </symbol>
+  <symbol id="gambar-rapor-keintiman" data-tempat="malam" viewBox="0 0 240 100">
+    <circle cx="120" cy="50" r="44" fill="#f4516c" opacity=".16"/><g class="tokoh"><use href="#bagian-orang-damai" transform="translate(101 90) rotate(9)"/></g><g class="lawan"><use href="#bagian-orang-damai" transform="translate(141 90) rotate(-9)"/></g><g class="tokoh"><path d="M108 74h12" class="lengan"/></g><g class="lawan"><path d="M134 74h-12" class="lengan"/></g>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(121 18) scale(1.2)"/></g>
+    <path d="M54 72h8v18h-8zM178 78h8v12h-8z" fill="#fff3df"/><path class="api" d="M58 58q6 7 0 12-6-5 0-12z" fill="#f0954f"/><path class="api" d="M182 64q6 7 0 12-6-5 0-12z" fill="#f0954f"/>
+  </symbol>
+  <symbol id="gambar-rapor-waktu-berkualitas" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="70" y="90"/></g><g class="lawan"><use href="#bagian-orang" x="150" y="90"/></g>
+    <path d="M94 38h32M94 86h32" stroke="#b98a5c" stroke-width="5" stroke-linecap="round"/><path d="M98 41h24q0 13-9 21 9 8 9 21H98q0-13 9-21-9-8-9-21z" fill="#fff3df" fill-opacity=".25" stroke="#fff3df" stroke-width="2"/><path d="M103 50h14q-2 7-7 11-5-4-7-11zM101 82q2-9 9-11 7 2 9 11z" fill="#f4516c"/>
+    <path d="M180 70h36v20h-36z" fill="#a97254"/><path d="M180 77h36" stroke="#8a5a43" stroke-width="2"/><use href="#bagian-hp" transform="translate(191 62) rotate(-8)"/><use href="#bagian-hp" transform="translate(205 62) rotate(8)"/><path d="M180 70h36v6h-36z" fill="#b98a5c"/>
+    <g class="melayang"><use href="#bagian-hati" transform="translate(110 20) scale(.9)"/></g>
+  </symbol>
+  <symbol id="gambar-rapor-dukungan" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-sedih" transform="translate(104 90) rotate(7)"/></g><path d="M106 48q-3 5 0 6 3-1 0-6z" fill="#9fc3e6"/><g class="lawan"><use href="#bagian-orang-damai" transform="translate(140 90) rotate(-3)"/><path d="M132 66q-16-2-34 6" class="lengan"/></g>
+    <g transform="translate(160 48)"><use href="#bagian-gelembung"/><use href="#bagian-hati" x="20" y="-23"/></g><use href="#bagian-awan" transform="translate(70 24) scale(.9)" fill="#77708c"/><use href="#bagian-hujan" transform="translate(70 38) scale(.8)"/>
+  </symbol>
+  <symbol id="gambar-rapor-ibadah" data-tempat="malam" viewBox="0 0 240 100">
+    <path d="M120 0 60 90h120z" fill="#ffe3b0" opacity=".14"/><path d="M120 0 88 90h64z" fill="#ffe3b0" opacity=".16"/><g class="melayang"><use href="#bagian-bintang" transform="translate(120 18) scale(1.7)"/></g>
+    <path d="M70 84h44l6 6H64zM126 84h44l6 6h-56z" fill="#a9566a"/>
+    <g class="tokoh"><use href="#bagian-orang-damai" transform="translate(94 86) scale(.88)"/><path d="M83 68l7-9M105 68l-7-9" class="lengan"/></g><g class="lawan"><use href="#bagian-orang-damai" transform="translate(148 86) scale(.88)"/><path d="M137 68l7-9M159 68l-7-9" class="lengan"/></g>
+    <g fill="#f3d3b3"><circle cx="91" cy="58" r="3.5"/><circle cx="97" cy="58" r="3.5"/><circle cx="145" cy="58" r="3.5"/><circle cx="151" cy="58" r="3.5"/></g>
+  </symbol>
+
+  <!-- I. Harapan 2027 -->
+  <symbol id="gambar-mulai-berhenti-lanjutkan" viewBox="0 0 240 100">
+    <path d="M58 60v30M120 60v30M182 60v30" stroke="#a97254" stroke-width="5"/>
+    <circle cx="58" cy="42" r="25" fill="#7fae86"/><path d="M58 55V40" stroke="#fff3df" stroke-width="3" stroke-linecap="round"/><path d="M58 45q-13 0-13-12 13 0 13 12zM58 41q0-12 13-12 0 12-13 12z" fill="#fff3df"/>
+    <path d="M110 17h20l15 15v20l-15 15h-20L95 52V32z" fill="#d9695f"/><path d="M110 42h20" stroke="#fff3df" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="182" cy="42" r="25" fill="#e0a04f"/><path d="M170 42h22M184 32l10 10-10 10" fill="none" stroke="#fff3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="gambar-harapan-pasangan" data-tempat="malam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="70" y="90"/><path d="M82 66l14-12" class="lengan"/></g><g class="lawan"><use href="#bagian-orang" x="172" y="90"/></g>
+    <g class="melayang"><g id="bagian-lampion"><path d="M96 38q0-14 12-14t12 14l-4 12h-16z" fill="#f0954f"/><path d="M102 48q0-14 6-14t6 14z" fill="#ffd27d"/></g><use href="#bagian-lampion" transform="translate(20 -21)"/><use href="#bagian-lampion" transform="translate(50 -22)"/></g>
+  </symbol>
+  <symbol id="gambar-komitmen-pribadi" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang" x="70" y="90"/><path d="M82 66l16-6" class="lengan"/></g><use href="#bagian-daftar" transform="translate(114 54) scale(1.25)"/>
+    <path d="M140 90l34-52 34 52z" fill="#7a5570"/><path d="M174 38l-11 17 7-3 5 5 5-5 6 4z" fill="#fff3df"/><path d="M174 40V16" stroke="#b98a5c" stroke-width="3" stroke-linecap="round"/><path d="M175 16l19 6-19 7z" fill="#e8937c"/>
+  </symbol>
+  <symbol id="gambar-keuangan-dan-mimpi" viewBox="0 0 240 100">
+    <g id="bagian-tumpukan"><use href="#bagian-koin" x="94" y="86"/><use href="#bagian-koin" x="112" y="86"/><use href="#bagian-koin" x="112" y="79"/><use href="#bagian-koin" x="130" y="86"/><use href="#bagian-koin" x="130" y="79"/><use href="#bagian-koin" x="130" y="72"/></g>
+    <g class="tokoh"><use href="#bagian-orang" transform="translate(36 90) scale(.85)"/></g><g class="lawan"><use href="#bagian-orang" transform="translate(68 90) scale(.85)"/></g>
+    <path d="M152 56h50v34h-50z" fill="#f2dcc0"/><path d="M144 58l33-28 33 28z" fill="#e8937c"/><path d="M170 72h14v18h-14z" fill="#8a5a43"/><path d="M158 64h9v9h-9zM188 64h9v9h-9z" fill="#ffd27d"/>
+    <path d="M98 72q14-32 42-34" fill="none" stroke="#ffe3b0" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/><g class="melayang"><use href="#bagian-bintang" transform="translate(177 15) scale(1.2)"/><use href="#bagian-bintang" transform="translate(144 22) scale(.7)"/></g>
+  </symbol>
+  <symbol id="gambar-surat-kapsul-waktu" data-tempat="dalam" viewBox="0 0 240 100">
+    <g class="tokoh"><use href="#bagian-orang-damai" x="50" y="90"/><path d="M62 68l18-2" class="lengan"/></g>
+    <rect x="80" y="34" width="80" height="54" rx="5" fill="#fff3df"/><path d="M80 84l30-26M160 84l-30-26" stroke="#d5b896" stroke-width="2"/><path d="M80 38l40 30 40-30" fill="#f7e2c4" stroke="#d5b896" stroke-width="2"/><circle cx="120" cy="64" r="11" fill="#c9483f"/><use href="#bagian-hati" transform="translate(120 64.5) scale(.75)"/>
+    <g class="melayang"><path d="M160 40l12-6" stroke="#b98a5c" stroke-width="2"/><rect x="170" y="14" width="50" height="30" rx="5" fill="#ffd27d"/><text x="195" y="35" text-anchor="middle" font-size="17" font-weight="700" fill="#3b241f">2027</text></g>
+    <use href="#bagian-kunci" transform="translate(190 76)"/>
+  </symbol>
+</svg>
