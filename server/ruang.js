@@ -15,7 +15,7 @@ import { Penolakan } from './penolakan.js';
 
 const ID_SURAT = SEMUA_PERTANYAAN.filter(({ tipe }) => tipe === 'surat').map(({ id }) => id);
 
-export function buatRuang({ basisData, folderCadangan, sekarang }) {
+export function buatRuang({ basisData, folderCadangan, sekarang, cadangkan }) {
   const sudahSelesai = (peran) => basisData.peserta(peran).selesai === 1;
   const hasilTerbuka = () => sudahSelesai('suami') && sudahSelesai('istri');
   const suratTerbuka = () => sekarang() >= Date.parse(SURAT_DIBUKA_PADA);
@@ -69,8 +69,11 @@ export function buatRuang({ basisData, folderCadangan, sekarang }) {
     reset() {
       pastikanHasilTerbuka();
       // Disalin dulu: surat kapsul waktu tidak bisa ditulis ulang bila resetnya ternyata keliru.
-      mkdirSync(folderCadangan, { recursive: true });
-      basisData.salinKe(join(folderCadangan, `sebelum-reset-${sekarang()}.db`));
+      if (cadangkan) cadangkan();
+      else {
+        mkdirSync(folderCadangan, { recursive: true });
+        basisData.salinKe(join(folderCadangan, `sebelum-reset-${sekarang()}.db`));
+      }
       basisData.hapusSemuaJawaban();
     },
 

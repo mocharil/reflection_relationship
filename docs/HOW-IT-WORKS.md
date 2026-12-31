@@ -1,5 +1,7 @@
 # Cara kerja
 
+Untuk deployment cloud lihat [Vercel + Supabase](VERCEL.md). Alur berikut berlaku untuk laptop dan Docker.
+
 ```mermaid
 flowchart LR
   HPS[HP suami] -- jawaban, foto --> S[server.js di laptop]

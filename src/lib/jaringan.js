@@ -17,9 +17,12 @@ export async function minta(metode, jalur, isi) {
   try {
     balasan = await fetch(jalur, { method: metode, ...pilihan });
   } catch {
-    throw new GagalMinta('Belum tersambung ke laptop. Periksa Wi-Fi, lalu coba lagi.');
+    throw new GagalMinta('Belum tersambung ke server. Periksa koneksi, lalu coba lagi.');
   }
-  const data = await balasan.json();
+  const data = await balasan.json().catch(() => {
+    const pesan = balasan.status === 413 ? 'Foto terlalu besar. Pilih foto yang lebih kecil.' : 'Respons server tidak terbaca. Coba lagi.';
+    throw new GagalMinta(pesan, { status: balasan.status });
+  });
   if (!balasan.ok) throw new GagalMinta(data.pesan, { status: balasan.status, pertanyaanId: data.pertanyaanId });
   return data;
 }
@@ -91,7 +94,24 @@ export function buatAntrean({ peran, saatStatus, saatDitolak }) {
   };
 }
 
-export function dengarkanKabar({ saatKabar, saatTersambung }) {
+export function dengarkanKabar({ saatKabar, saatTersambung, periksaBerkala = false }) {
+  if (periksaBerkala) {
+    // Kedua HP bisa masuk ke instance Vercel berbeda. Periksa versi di database bersama.
+    let sedangMemeriksa = false;
+    async function periksa() {
+      if (document.hidden || !navigator.onLine || sedangMemeriksa) return;
+      sedangMemeriksa = true;
+      try {
+        await saatKabar('status');
+      } finally {
+        sedangMemeriksa = false;
+      }
+    }
+    saatTersambung();
+    setInterval(periksa, 4000);
+    document.addEventListener('visibilitychange', periksa);
+    return;
+  }
   const kabar = new EventSource('/api/kabar');
   kabar.onmessage = ({ data }) => saatKabar(data);
   kabar.onopen = saatTersambung;

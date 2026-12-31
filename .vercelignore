@@ -1,0 +1,16 @@
+# Vercel memakai api/refleksi.js. Server SQLite khusus laptop dan Docker.
+/server.js
+/server/aplikasi.js
+/server/basisdata.js
+/server/berkas.js
+/server/siaran.js
+/data/
+/cadangan/
+/dist/
+/tests/
+/docs/
+/supabase/
+.env
+.env.*
+Dockerfile
+compose.yaml

@@ -2,10 +2,13 @@
 
 Aplikasi web untuk refleksi akhir tahun suami dan istri. Kalian mengisi 50 pertanyaan bersamaan dari HP masing-masing. Jawaban pasangan terkunci sampai kalian berdua menekan **Selesai**, lalu halaman Hasil terbuka di kedua HP.
 
-Aplikasi berjalan di satu laptop lewat Wi-Fi rumah, atau di server dengan Docker. Semua jawaban dan foto hanya disimpan di sana.
+Untuk akses dari dua HP lewat internet, gunakan **[Vercel + Supabase](docs/VERCEL.md)**. Jawaban dan foto bertahan saat aplikasi di-deploy ulang selama proyek Supabase yang sama tetap terhubung.
+
+Mode laptop dan Docker memakai SQLite lokal. Datanya terpisah dari Supabase.
 
 ## Daftar isi
 
+- [Vercel + Supabase](docs/VERCEL.md)
 - [Fitur](#fitur)
 - [Menjalankan di laptop](#menjalankan-di-laptop)
 - [Menjalankan dengan Docker](#menjalankan-dengan-docker)
@@ -91,7 +94,7 @@ Bawaannya aplikasi hanya bisa dibuka dari server itu sendiri, di `http://127.0.0
 
 ## Pengaturan
 
-Semua pengaturan punya nilai bawaan. Untuk menggantinya, salin `.env.example` menjadi `.env`, ubah nilainya, lalu nyalakan ulang aplikasi.
+Di laptop dan Docker semua pengaturan punya nilai bawaan. Untuk menggantinya, salin `.env.example` menjadi `.env`, ubah nilainya, lalu nyalakan ulang aplikasi.
 
 | Nama | Dipakai di | Gunanya | Bawaan | Contoh |
 | --- | --- | --- | --- | --- |
@@ -119,6 +122,8 @@ Nyalakan ulang aplikasi setelah mengubahnya. Salah ketik yang umum, seperti `id`
 
 > **Penting:** surat kapsul waktu hanya ada di data ini, jadi cadangannya harus bertahan sampai 31 Desember 2027. Simpan juga folder aplikasinya, karena surat dibuka lewat halaman Hasil.
 
+**Di Vercel:** ikuti [panduan mencadangkan data dan foto](docs/VERCEL.md#cadangan).
+
 **Di laptop:** matikan aplikasi, lalu salin seluruh folder `data` ke tempat lain, misalnya flashdisk.
 
 **Di Docker:** salin data ke folder `cadangan`, lalu pindahkan ke luar server.
@@ -139,7 +144,7 @@ Setelah hasil terbuka, buka tab **Komitmen**, ketuk **Reset hasil**, lalu masukk
 - **Dihapus:** jawaban, surat kapsul waktu, dan komitmen kalian berdua.
 - **Tetap ada:** foto di album.
 
-Sebelum menghapus, aplikasi menyimpan salinannya di `data/cadangan/sebelum-reset-<waktu>.db`. Untuk mengembalikannya, matikan aplikasi lalu ganti `data/refleksi.db` dengan salinan itu. Kalau isinya memang ingin dihilangkan sepenuhnya, hapus juga salinannya.
+Di laptop dan Docker, sebelum menghapus, aplikasi menyimpan salinannya di `data/cadangan/sebelum-reset-<waktu>.db`. Untuk mengembalikannya, matikan aplikasi lalu ganti `data/refleksi.db` dengan salinan itu. Kalau isinya memang ingin dihilangkan sepenuhnya, hapus juga salinannya.
 
 ## Keamanan
 

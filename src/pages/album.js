@@ -54,7 +54,7 @@ export function layarAlbum(aplikasi) {
             currentTarget.textContent = 'Ketuk lagi untuk menghapus';
             return;
           }
-          await minta('DELETE', '/api/foto', { id }).catch((kesalahan) => (pesan.textContent = kesalahan.message));
+          await minta('DELETE', '/api/foto', { id }).then(muat).catch((kesalahan) => (pesan.textContent = kesalahan.message));
         },
       },
       'Hapus',
@@ -85,6 +85,7 @@ export function layarAlbum(aplikasi) {
       try {
         await minta('POST', '/api/foto', { gambar, bulan: Number(isian.get('bulan')), keterangan: isian.get('keterangan') });
         formulir.close();
+        await muat();
       } catch (kesalahan) {
         pesanFormulir.textContent = kesalahan.message;
         simpan.disabled = false;
@@ -141,7 +142,12 @@ async function perkecil(berkas) {
     const skala = Math.min(1, SISI_TERPANJANG / Math.max(foto.naturalWidth, foto.naturalHeight));
     const kanvas = h('canvas', { width: Math.round(foto.naturalWidth * skala), height: Math.round(foto.naturalHeight * skala) });
     kanvas.getContext('2d').drawImage(foto, 0, 0, kanvas.width, kanvas.height);
-    return kanvas.toDataURL('image/jpeg', MUTU_JPEG).split(',')[1];
+    // JSON dengan gambar base64 harus muat dalam satu permintaan ke Vercel.
+    for (const mutu of [MUTU_JPEG, 0.72, 0.55, 0.4]) {
+      const gambar = kanvas.toDataURL('image/jpeg', mutu).split(',')[1];
+      if (gambar.length <= 4 * 1024 * 1024) return gambar;
+    }
+    throw new Error('Foto terlalu besar.');
   } catch {
     throw new Error('Foto ini tidak bisa dibaca. Coba foto lain, atau simpan ulang sebagai JPG.');
   } finally {
