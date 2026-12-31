@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buatHandler } from '../api/refleksi.js';
+import { konfigurasi } from '../server/supabase.js';
 import { buatTiruan } from './supabase-palsu.js';
 import { jawabanLengkap } from './contoh.js';
 
@@ -34,6 +35,54 @@ test('Vercel menolak konfigurasi kosong dan tidak menulis ke SQLite', async () =
   assert.equal(hasil.status, 503);
   assert.doesNotMatch(await hasil.text(), /sb_secret|6482/);
   assert.equal(db.baris.revisi, 0);
+});
+
+test('pesan konfigurasi menyebut variabel yang bermasalah tanpa membocorkan nilainya', async () => {
+  const { db, minta } = uji();
+  db.env.SUPABASE_URL = 'https://contoh.invalid';
+  db.env.SUPABASE_SECRET_KEY = 'sb_publishable_contoh';
+  db.env.KODE_RUANG = '1234';
+  const hasil = await minta('/api/masuk', null, { peran: 'istri', kode: '1234' });
+  assert.equal(hasil.status, 503);
+  const teks = await hasil.text();
+  for (const nama of ['SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'KODE_RUANG']) {
+    assert.ok(teks.includes(nama));
+  }
+  for (const nilai of Object.values(db.env)) assert.ok(!teks.includes(nilai));
+  assert.equal(db.baris.revisi, 0);
+});
+
+test('spasi di sekeliling pengaturan Vercel tidak mengubah kode dengan nol di depan', async () => {
+  const { db, minta } = uji();
+  const { url, kunci } = konfigurasi({
+    ...db.env,
+    SUPABASE_SECRET_KEY: ' ' + db.env.SUPABASE_SECRET_KEY + '\n',
+    SUPABASE_URL: db.env.SUPABASE_URL + '/  ',
+  });
+  assert.equal(kunci, db.env.SUPABASE_SECRET_KEY);
+  assert.equal(url, db.env.SUPABASE_URL);
+  db.env.KODE_RUANG = ' 0482\n';
+  const hasil = await minta('/api/masuk', null, { peran: 'suami', kode: '0482' });
+  assert.equal(hasil.status, 200);
+});
+
+test('tanpa sandi reset yang aman, kedua HP tetap bisa menyimpan tetapi reset ditolak', async () => {
+  for (const sandi of [undefined, 'pendek', '            ']) {
+    const { db, masuk, minta } = uji();
+    db.env.KATA_SANDI_RESET = sandi;
+    const suami = await masuk('suami');
+    const istri = await masuk('istri');
+    for (const cookie of [suami, istri]) {
+      assert.equal((await minta('/api/simpan', cookie, { jawaban: jawabanLengkap() })).status, 200);
+      assert.equal((await minta('/api/selesai', cookie, {})).status, 200);
+    }
+    const revisi = db.baris.revisi;
+    const hasil = await minta('/api/refleksi?apiPath=reset', suami, { kataSandi: sandi });
+    assert.equal(hasil.status, 503);
+    assert.match(await hasil.text(), /KATA_SANDI_RESET/);
+    assert.equal(db.baris.revisi, revisi);
+    assert.equal((await minta('/api/hasil', istri)).status, 200);
+  }
 });
 
 test('modul pribadi dan data hanya tersedia setelah masuk termasuk lewat rewrite', async () => {

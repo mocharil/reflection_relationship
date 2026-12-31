@@ -18,11 +18,11 @@ Gunakan direktori root repo dan preset **Other**. Biarkan pengaturan build mengi
 | `SUPABASE_URL` | Project URL berbentuk `https://<project-ref>.supabase.co` |
 | `SUPABASE_SECRET_KEY` | Secret key berawalan `sb_secret_` dari proyek yang sama |
 | `KODE_RUANG` | Pilih empat angka sendiri, selain `1234`. Pertahankan nol di depan jika ada. |
-| `KATA_SANDI_RESET` | Kata sandi unik sepanjang minimal 12 karakter |
+| `KATA_SANDI_RESET` | Kata sandi unik sepanjang minimal 12 karakter. Hanya diperlukan untuk reset. |
 
 Tandai rahasia sebagai **Sensitive**. Jangan menambahkan awalan `NEXT_PUBLIC_` atau `VITE_`. Jangan menaruh kunci di kode, log, GitHub, maupun percakapan. Jika integrasi lama hanya menyediakan `SUPABASE_SERVICE_ROLE_KEY`, server juga menerima variabel ini sebagai pengganti secret key. Gunakan proyek terpisah jika ingin menguji Preview dengan data contoh. Jangan berikan rahasia Production ke branch yang belum diperiksa.
 
-Deploy commit yang memuat perubahan ini setelah variabel diisi. Perubahan variabel memerlukan deployment baru. Abaikan `FOLDER_DATA` di Vercel. Jika pengaturan belum lengkap, halaman masuk menampilkan peringatan dan API membalas 503. Jangan memasukkan jawaban sebelum pengujian berikut berhasil.
+Deploy commit yang memuat perubahan ini setelah variabel diisi. Perubahan variabel memerlukan deployment baru. Abaikan `FOLDER_DATA` di Vercel. Jika konfigurasi login belum lengkap, halaman masuk menyebut nama variabel yang perlu diperiksa. Isi nilainya saja tanpa tanda kutip atau awalan `NAMA=`. Kode ruang dan kunci tidak ditampilkan. Bila sandi reset tidak diisi atau terlalu pendek, hanya reset yang ditolak. Jangan memasukkan jawaban sebelum pengujian berikut berhasil.
 
 ## 3. Periksa sebelum dipakai
 

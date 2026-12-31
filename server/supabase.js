@@ -8,16 +8,25 @@ const OBJEK = '/storage/v1/object';
 const MAKS_PERCOBAAN = 6;
 
 export function konfigurasi(env) {
-  const kunci = env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY;
-  const url = env.SUPABASE_URL?.replace(/\/$/, '');
-  const kodeRuang = env.KODE_RUANG;
-  const kataSandiReset = env.KATA_SANDI_RESET;
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) ||
-      !(kunci?.startsWith('sb_secret_') || kunci?.startsWith('eyJ')) ||
-      !/^\d{4}$/.test(kodeRuang) || kodeRuang === '1234' ||
-      !kataSandiReset || kataSandiReset.trim().length < 12) {
-    throw new Penolakan('konfigurasi', 'Konfigurasi server belum lengkap. Periksa Supabase, kode ruang, dan kata sandi reset di Vercel.');
+  const kunci = env.SUPABASE_SECRET_KEY?.trim() || env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const url = env.SUPABASE_URL?.trim().replace(/\/$/, '');
+  const kodeRuang = env.KODE_RUANG?.trim();
+  // Hanya tampilkan nama pengaturan dan syaratnya. Nilai rahasia tetap di server.
+  const masalah = [];
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) {
+    masalah.push('SUPABASE_URL harus berisi Project URL Supabase.');
   }
+  if (!kunci || !/^(sb_secret_|eyJ)\S+$/.test(kunci)) {
+    masalah.push('SUPABASE_SECRET_KEY harus berisi secret key server.');
+  }
+  if (!/^\d{4}$/.test(kodeRuang) || kodeRuang === '1234') {
+    masalah.push('KODE_RUANG harus 4 angka selain kode bawaan.');
+  }
+  if (masalah.length) {
+    throw new Penolakan('konfigurasi', 'Periksa pengaturan Vercel. ' + masalah.join(' '));
+  }
+  // Reset dinonaktifkan bila sandi belum aman. Masuk dan menyimpan tetap tersedia.
+  const kataSandiReset = env.KATA_SANDI_RESET?.trim().length >= 12 ? env.KATA_SANDI_RESET : undefined;
   return { url, kunci, kodeRuang, kataSandiReset };
 }
 

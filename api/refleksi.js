@@ -62,6 +62,9 @@ export function buatHandler(env, kirim, sekarang = Date.now) {
         const rute = buatRute({ pintuMasuk, ruang, album, komitmen, siaran: { kabarkan() {} } });
         const tujuan = rute[metode + ' ' + jalur];
         if (!peran && !tujuan?.umum) throw new Penolakan('belum-masuk', 'Masuk dulu dengan kode ruang kalian.');
+        if (metode === 'POST' && jalur === '/api/reset' && !pengaturan.kataSandiReset) {
+          throw new Penolakan('konfigurasi', 'Reset dinonaktifkan. Atur KATA_SANDI_RESET minimal 12 karakter di Vercel.');
+        }
         if (metode === 'GET' && MODUL.has(jalur)) {
           return new Response(await readFile(MODUL.get(jalur)), {
             headers: { ...PRIVAT, 'Content-Type': 'text/javascript; charset=utf-8' },
