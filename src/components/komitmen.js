@@ -22,6 +22,7 @@ export function bagianKomitmen() {
     pesan.textContent = '';
     try {
       await minta(metode, '/api/komitmen', isi);
+      saatBerubah();
       return true;
     } catch (kesalahan) {
       pesan.textContent = kesalahan.message;

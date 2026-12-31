@@ -50,8 +50,8 @@ export function buatRute({ pintuMasuk, ruang, album, komitmen, siaran }) {
     'POST /api/foto': { jalankan: ubahLaluKabarkan('foto', ({ peran, isi }) => album.tambah(peran, isi)) },
     'DELETE /api/foto': { jalankan: ubahLaluKabarkan('foto', ({ peran, isi }) => album.hapus(peran, isi.id)) },
     'GET /api/foto/gambar': {
-      jalankan({ alamat, balasan }) {
-        const gambar = album.isi(Number(alamat.searchParams.get('id')));
+      async jalankan({ alamat, balasan }) {
+        const gambar = await album.isi(Number(alamat.searchParams.get('id')));
         balasan.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=3600' });
         balasan.end(gambar);
       },

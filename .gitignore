@@ -3,3 +3,11 @@ cadangan/
 node_modules/
 graphify-out/
 strix_runs/
+.env.*
+!.env.example
+.vercel/
+dist/
+supabase/.temp/
+# Jangan ikutkan isi pribadi dari mode laptop.
+/data/*.db*
+/data/foto/

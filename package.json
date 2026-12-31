@@ -6,6 +6,8 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
+    "backup:supabase": "node --env-file=.env scripts/cadangkan-supabase.js",
+    "build": "node scripts/build-vercel.js",
     "start": "node server.js",
     "test": "node --test \"tests/*.test.js\""
   }

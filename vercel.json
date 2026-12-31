@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-vercel.js",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/refleksi.js": {
+      "includeFiles": "src/content/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:jalur*",
+      "destination": "/api/refleksi?apiPath=:jalur*"
+    },
+    {
+      "source": "/src/content/:nama",
+      "destination": "/api/refleksi?contentFile=:nama"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ]
+}

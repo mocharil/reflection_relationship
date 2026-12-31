@@ -87,15 +87,26 @@ export async function jalankan(wadah, keadaanAwal) {
     wadah.querySelector('h1')?.focus({ preventScroll: true });
   }
 
+  let permintaanTerakhir = 0;
   async function segarkanKeadaan() {
+    const urutan = ++permintaanTerakhir;
+    const terbaru = await minta('GET', '/api/keadaan');
+    if (urutan !== permintaanTerakhir) return;
+    const versiLama = aplikasi.keadaan.versi;
+    const pasanganBerubah = JSON.stringify(aplikasi.keadaan.pasangan) !== JSON.stringify(terbaru.pasangan);
     const sebelumnya = aplikasi.keadaan.saya.status;
-    aplikasi.keadaan = await minta('GET', '/api/keadaan');
+    aplikasi.keadaan = terbaru;
+    if (versiLama && terbaru.versi) {
+      for (const jenis of ['foto', 'komitmen']) {
+        if (versiLama[jenis] !== terbaru.versi[jenis]) dispatchEvent(new CustomEvent('kabar-' + jenis));
+      }
+    }
     // Jawaban direset dari HP lain: muat ulang supaya jawaban lama di layar ini ikut hilang.
     if (sebelumnya === 'selesai' && aplikasi.keadaan.saya.status === 'belum') return location.replace('/');
     // Posisi yang belum terkirim lebih baru daripada catatan server.
     if (antrean.posisi()) aplikasi.keadaan.saya.posisi = antrean.posisi();
     const { nama, langkah } = tentukanLayar(aplikasi, location.hash.slice(1));
-    if ((langkah?.alamat ?? nama) !== alamatTampil || nama === 'menunggu') tampilkan();
+    if ((langkah?.alamat ?? nama) !== alamatTampil || (nama === 'menunggu' && pasanganBerubah)) tampilkan();
     else tampilkanStatusPasangan(aplikasi);
     return undefined;
   }
@@ -116,6 +127,7 @@ export async function jalankan(wadah, keadaanAwal) {
   tampilkan();
   dengarkanKabar({
     saatKabar,
+    periksaBerkala: Boolean(keadaanAwal.versi),
     saatTersambung() {
       saatKabar('status');
       antrean.tuntaskan().catch(() => tampilkanStatusSimpan('tertunda'));
