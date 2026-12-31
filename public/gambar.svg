@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <!-- Satu gambar untuk tiap pertanyaan: id-nya "gambar-" ditambah id pertanyaan. Bidang gambar 240 x 100, tanah di y=90.
-       class="tokoh" adalah orang yang dibicarakan, class="lawan" orang satunya; warna dan hijabnya diatur di gaya.css.
+       class="tokoh" adalah orang yang dibicarakan, class="lawan" orang satunya; warna dan hijabnya diatur di src/styles.css.
        data-tempat: "dalam" (rumah), "malam", atau kosong (luar, siang). -->
   <defs>
     <g id="bagian-badan">

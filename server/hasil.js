@@ -1,7 +1,7 @@
 // Hitungan halaman Hasil: keselarasan, skor kuis, rapor, sorotan, dan pemantik obrolan. Tidak membaca atau menyimpan apa pun.
 
-import { cariPertanyaan, gantiKata, NILAI_SKALA_TERTINGGI, NILAI_SLIDER_TERTINGGI, SEMUA_PERTANYAAN } from '../bersama/aturan.js';
-import { PEMANTIK_CADANGAN } from '../bersama/pertanyaan.js';
+import { cariPertanyaan, gantiKata, NILAI_SKALA_TERTINGGI, NILAI_SLIDER_TERTINGGI, SEMUA_PERTANYAAN } from '../src/lib/aturan.js';
+import { PEMANTIK_CADANGAN } from '../src/content/pertanyaan.js';
 
 const JUMLAH_PEMANTIK = 5;
 const SELISIH_BAHAN_OBROLAN = 2;

@@ -1,19 +1,21 @@
 // Aturan mengisi berdua: menyimpan jawaban, status pasangan, dan kapan jawaban serta surat boleh dibuka.
 
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   cariPertanyaan,
   nilaiSah,
   pasanganDari,
   pertanyaanWajibKosong,
   SEMUA_PERTANYAAN,
-} from '../bersama/aturan.js';
-import { SURAT_DIBUKA_PADA } from '../bersama/pertanyaan.js';
+} from '../src/lib/aturan.js';
+import { SURAT_DIBUKA_PADA } from '../src/content/pertanyaan.js';
 import { hitungHasil } from './hasil.js';
 import { Penolakan } from './penolakan.js';
 
 const ID_SURAT = SEMUA_PERTANYAAN.filter(({ tipe }) => tipe === 'surat').map(({ id }) => id);
 
-export function buatRuang({ basisData, sekarang }) {
+export function buatRuang({ basisData, folderCadangan, sekarang }) {
   const sudahSelesai = (peran) => basisData.peserta(peran).selesai === 1;
   const hasilTerbuka = () => sudahSelesai('suami') && sudahSelesai('istri');
   const suratTerbuka = () => sekarang() >= Date.parse(SURAT_DIBUKA_PADA);
@@ -62,6 +64,14 @@ export function buatRuang({ basisData, sekarang }) {
       // Setelah hasil terbuka, jawaban pasangan sudah terbaca, jadi jawaban sendiri tidak boleh berubah lagi.
       if (hasilTerbuka()) throw new Penolakan('dikunci', 'Hasil sudah terbuka, jadi jawaban tidak bisa diubah lagi.');
       basisData.tandaiSelesai(peran, false);
+    },
+
+    reset() {
+      pastikanHasilTerbuka();
+      // Disalin dulu: surat kapsul waktu tidak bisa ditulis ulang bila resetnya ternyata keliru.
+      mkdirSync(folderCadangan, { recursive: true });
+      basisData.salinKe(join(folderCadangan, `sebelum-reset-${sekarang()}.db`));
+      basisData.hapusSemuaJawaban();
     },
 
     hasil() {

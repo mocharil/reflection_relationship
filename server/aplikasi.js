@@ -32,22 +32,22 @@ const KEPALA_KEAMANAN = {
   'X-Content-Type-Options': 'nosniff',
 };
 
-export function buatAplikasi({ folderData, kodeRuang, sekarang = Date.now }) {
+export function buatAplikasi({ folderData, kodeRuang, kataSandiReset, sekarang = Date.now }) {
   const folderFoto = join(folderData, 'foto');
   mkdirSync(folderFoto, { recursive: true });
 
   const basisData = bukaBasisData(join(folderData, 'refleksi.db'));
-  const pintuMasuk = buatPintuMasuk({ basisData, kodeRuang, sekarang });
-  const ruang = buatRuang({ basisData, sekarang });
+  const pintuMasuk = buatPintuMasuk({ basisData, kodeRuang, kataSandiReset, sekarang });
+  const ruang = buatRuang({ basisData, folderCadangan: join(folderData, 'cadangan'), sekarang });
   const album = buatAlbum({ basisData, folderFoto });
   const komitmen = buatKomitmen({ basisData, pastikanHasilTerbuka: ruang.pastikanHasilTerbuka });
   const siaran = buatSiaran();
   const rute = buatRute({ pintuMasuk, ruang, album, komitmen, siaran });
 
-  const berkasUmum = daftarBerkas(join(AKAR, 'public'), '/');
-  berkasUmum.set('/', berkasUmum.get('/index.html'));
   // Pertanyaan memuat nama anak, jadi hanya dikirim kepada yang sudah masuk.
-  const berkasPribadi = daftarBerkas(join(AKAR, 'bersama'), '/bersama/');
+  const berkasPribadi = daftarBerkas(join(AKAR, 'src', 'content'), '/src/content/');
+  const berkasUmum = new Map([...daftarBerkas(join(AKAR, 'public'), '/'), ...daftarBerkas(join(AKAR, 'src'), '/src/'), ['/', join(AKAR, 'index.html')]]);
+  for (const alamat of berkasPribadi.keys()) berkasUmum.delete(alamat);
 
   async function layani(permintaan, balasan) {
     const alamat = new URL(permintaan.url, 'http://rumah');

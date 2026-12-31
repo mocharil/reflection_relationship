@@ -3,8 +3,8 @@ FROM node:24-alpine
 
 ENV NODE_ENV=production PORT=2026 FOLDER_DATA=/data
 WORKDIR /app
-COPY package.json server.js ./
-COPY bersama ./bersama
+COPY package.json server.js index.html ./
+COPY src ./src
 COPY server ./server
 COPY public ./public
 

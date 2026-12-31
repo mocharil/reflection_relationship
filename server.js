@@ -3,22 +3,23 @@
 import { existsSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { join } from 'node:path';
-import { periksaDaftarPertanyaan } from './bersama/aturan.js';
+import { periksaDaftarPertanyaan } from './src/lib/aturan.js';
 import { buatAplikasi } from './server/aplikasi.js';
 
 const BERKAS_ENV = join(import.meta.dirname, '.env');
 if (existsSync(BERKAS_ENV)) process.loadEnvFile(BERKAS_ENV);
 
 // ALAMAT=127.0.0.1 membuat aplikasi hanya bisa dibuka dari laptop ini, misalnya untuk mencoba.
-const { KODE_RUANG = '', PORT = '2026', ALAMAT = '0.0.0.0', FOLDER_DATA = join(import.meta.dirname, 'data') } = process.env;
+// Bawaan untuk pemakaian berdua di rumah; .env selalu menang.
+const { KODE_RUANG = '1234', KATA_SANDI_RESET = 'admin123', PORT = '2026', ALAMAT = '0.0.0.0', FOLDER_DATA = join(import.meta.dirname, 'data') } = process.env;
 
 if (!/^\d{4}$/.test(KODE_RUANG)) {
-  console.error('Kode ruang belum diisi. Salin .env.example menjadi .env, lalu isi KODE_RUANG dengan 4 angka.');
+  console.error('KODE_RUANG di .env harus 4 angka. Perbaiki, atau hapus barisnya untuk memakai kode bawaan.');
   process.exit(1);
 }
 periksaDaftarPertanyaan();
 
-const { server, tutup } = buatAplikasi({ folderData: FOLDER_DATA, kodeRuang: KODE_RUANG });
+const { server, tutup } = buatAplikasi({ folderData: FOLDER_DATA, kodeRuang: KODE_RUANG, kataSandiReset: KATA_SANDI_RESET });
 
 server.on('error', (kesalahan) => {
   const sebab = kesalahan.code === 'EADDRINUSE' ? `Port ${PORT} sedang dipakai. Tutup aplikasi yang lama, atau isi PORT lain di .env.` : kesalahan.message;

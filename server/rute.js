@@ -38,6 +38,12 @@ export function buatRute({ pintuMasuk, ruang, album, komitmen, siaran }) {
     },
     'POST /api/selesai': { jalankan: ubahLaluKabarkan('status', ({ peran }) => ruang.selesai(peran)) },
     'POST /api/ubah-lagi': { jalankan: ubahLaluKabarkan('status', ({ peran }) => ruang.ubahLagi(peran)) },
+    'POST /api/reset': {
+      jalankan: ubahLaluKabarkan('status', ({ isi }) => {
+        pintuMasuk.pastikanBolehReset(isi.kataSandi);
+        ruang.reset();
+      }),
+    },
     'GET /api/hasil': { jalankan: () => ruang.hasil() },
 
     'GET /api/foto': { jalankan: () => album.semua() },

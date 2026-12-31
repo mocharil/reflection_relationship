@@ -1,7 +1,7 @@
 // Satu-satunya tempat yang berbicara dengan SQLite.
 
 import { DatabaseSync } from 'node:sqlite';
-import { PERAN } from '../bersama/aturan.js';
+import { PERAN } from '../src/lib/aturan.js';
 
 const SKEMA = `
   CREATE TABLE IF NOT EXISTS peserta (
@@ -51,6 +51,18 @@ export function bukaBasisData(berkas) {
   };
 }
 
+// Semua berhasil, atau tidak ada yang berubah.
+function sekaligus(db, ubah) {
+  db.exec('BEGIN');
+  try {
+    ubah();
+    db.exec('COMMIT');
+  } catch (kesalahan) {
+    db.exec('ROLLBACK');
+    throw kesalahan;
+  }
+}
+
 function perintahSesi(db) {
   return {
     // Satu peran hanya punya satu sesi: masuk di HP lain mengeluarkan HP sebelumnya.
@@ -75,16 +87,13 @@ function perintahJawaban(db) {
       const baris = db.prepare('SELECT pertanyaan_id, nilai FROM jawaban WHERE peran = ?').all(peran);
       return Object.fromEntries(baris.map(({ pertanyaan_id, nilai }) => [pertanyaan_id, JSON.parse(nilai)]));
     },
-    simpanJawaban: (peran, jawaban) => {
-      db.exec('BEGIN');
-      try {
+    simpanJawaban: (peran, jawaban) =>
+      sekaligus(db, () => {
         for (const [id, nilai] of Object.entries(jawaban)) simpanSatu.run(peran, id, JSON.stringify(nilai));
-        db.exec('COMMIT');
-      } catch (kesalahan) {
-        db.exec('ROLLBACK');
-        throw kesalahan;
-      }
-    },
+      }),
+    salinKe: (berkas) => db.prepare('VACUUM INTO ?').run(berkas),
+    // Foto dan sesi sengaja dibiarkan.
+    hapusSemuaJawaban: () => sekaligus(db, () => db.exec('DELETE FROM jawaban; DELETE FROM komitmen; UPDATE peserta SET posisi = NULL, selesai = 0;')),
   };
 }
 
